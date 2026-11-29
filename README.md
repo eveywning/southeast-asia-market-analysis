@@ -1,83 +1,98 @@
 # Southeast Asia Economic Market Analysis
 
+A Python-based economic data analysis project exploring economic growth, foreign direct investment (FDI), and digital market development across six Southeast Asian economies using World Bank data.
+
 ## 1. Project Overview
 
-This project explores economic growth and digital market development across six Southeast Asian economies: Indonesia, Malaysia, the Philippines, Singapore, Thailand, and Viet Nam.
+This project examines the economic and digital development of six Southeast Asian economies:
 
-Using data from the World Bank's World Development Indicators (WDI), the project examines economic performance, foreign direct investment (FDI), internet penetration, population dynamics, and GDP per capita.
+- Indonesia
+- Malaysia
+- Philippines
+- Singapore
+- Thailand
+- Viet Nam
 
-The primary objective is to identify differences in economic development and digital market potential across these countries.
+The analysis covers the period from **2015 to 2024**, with 60 country-year observations.
 
-## 2. Research Questions
+The objective is to identify differences in economic performance, investment activity, and digital market development, and to explore potential relationships between these indicators.
 
-This project addresses the following questions:
+## 2. Research Objectives
 
-1. How have GDP growth rates evolved across Southeast Asian economies from 2015 to 2024?
-2. How do the six countries compare in terms of economic performance and market size?
-3. What are the differences in FDI inflows across these economies?
-4. How has internet penetration changed, and what does this imply for digital market development?
-5. How do population size and GDP per capita differ across countries?
-6. Are there observable relationships between digital development and economic growth?
+The project addresses the following questions:
+
+1. How have GDP growth rates evolved across the six economies?
+2. How does foreign direct investment (FDI) differ across countries?
+3. How has internet penetration changed over time?
+4. How do economic development and digital market size compare across countries?
+5. Are there observable relationships between economic growth, FDI, and digital development?
 
 ## 3. Data Sources
 
-**Primary source:** World Bank – World Development Indicators (WDI).
+The primary data source is the **World Bank World Development Indicators (WDI)**.
 
-Key indicators include:
+[World Bank Data – World Development Indicators](https://databank.worldbank.org/source/world-development-indicators)
+
+The dataset includes the following indicators:
 
 | Indicator | Description |
 |---|---|
-| GDP Growth | Annual GDP growth (%) |
-| FDI Net Inflows | FDI net inflows (% of GDP) |
-| Internet Users | Individuals using the Internet (% of population) |
+| GDP Growth | Annual GDP growth rate (%) |
+| FDI (% of GDP) | Foreign direct investment relative to GDP |
+| Internet Users (%) | Percentage of the population using the internet |
 | Population | Total population |
-| GDP per Capita | Economic output per person |
+| GDP per Capita | GDP per capita (current US$) |
 
-The main historical analysis covers 2015–2024, subject to indicator availability.
+The processed dataset contains 60 observations across six countries and ten years.
 
 ## 4. Methodology
 
-The project uses Python for data processing, statistical analysis, and visualization.
+The project uses Python for data preparation, statistical analysis, and visualization.
 
 **Data Processing**
-- Data loading and cleaning using Pandas
-- Handling missing values
-- Data transformation and restructuring
-- Merging indicators across countries and years
-
-**Exploratory Data Analysis**
-- Descriptive statistics
-- Cross-country comparisons
-- Ranking and trend analysis
+- Data collection and integration
+- Missing-value inspection
+- Data cleaning and transformation
+- Construction of derived indicators
 
 **Statistical Analysis**
-- Correlation analysis
-- Linear regression
-- Exploratory examination of relationships between economic and digital indicators
+- Descriptive statistics
+- Cross-country comparisons
+- Correlation and regression analysis
+- Time-series analysis
+- GDP and FDI comparisons
 
-**Data Visualization**
-- Horizontal bar charts
-- Time-series line charts
-- Scatter plots
-- Comparative market-positioning charts
+**Derived Indicators**
 
-## 5. Key Deliverables
+Two additional measures are constructed:
 
-The project produces:
+- Average GDP growth over 2022–2024
+- Estimated number of internet users, calculated from population and internet penetration rates
 
-- Cleaned economic datasets in CSV and Excel formats
-- Comparative statistical tables
-- Publication-quality data visualizations
-- An English-language economic market analysis report
+## 5. Selected Findings
 
-## 6. Tools and Technologies
+The following observations are based on the project's 2024 summary dataset:
 
-- Python
-- Pandas
-- NumPy
-- Matplotlib
-- Jupyter Notebook
-- Excel
+- **Viet Nam** recorded the highest average GDP growth among the six economies over 2022–2024, at approximately 6.85%.
+- **Singapore** had the highest GDP per capita, approximately US$94,896, and the highest FDI-to-GDP ratio, at 23.58%.
+- **Malaysia** recorded the highest internet penetration rate, approximately 98.02%.
+- **Indonesia** had the largest estimated internet user population, at approximately 206.32 million.
+
+These findings illustrate the differences in economic structure and digital market scale across the selected economies. They are descriptive comparisons and should not be interpreted as evidence of causal relationships.
+
+## 6. Visualizations
+
+### Economic Growth Trends
+
+![GDP Growth Trends](outputs/figures/gdp_growth_2015_2024.png)
+
+### FDI Comparison
+
+![FDI Comparison](outputs/figures/fdi_comparison_2024.png)
+
+### Market Positioning
+
+![Market Positioning](outputs/figures/market_positioning.png)
 
 ## 7. Project Structure
 
@@ -86,6 +101,9 @@ southeast-asia-market-analysis/
 │
 ├── data/
 │   └── processed/
+│       ├── market_data_extended_2015_2024.xlsx
+│       ├── southeast_asia_market_data.csv
+│       └── southeast_asia_market_data.xlsx
 │
 ├── notebooks/
 │   ├── 02_data_cleaning.ipynb
@@ -107,30 +125,64 @@ southeast-asia-market-analysis/
 │   ├── Southeast_Asia_Economic_Market_Analysis_Report.pdf
 │   └── Southeast_Asia_Economic_Market_Analysis_Report.docx
 │
-├── README.md
 ├── requirements.txt
+├── README.md
 └── .gitignore
 ```
 
-## 8. Reproducibility
+## 8. How to Run
 
-The analysis is organized into separate Jupyter Notebooks covering individual stages of the project.
+Clone the repository:
 
-To reproduce the analysis:
+```bash
+git clone https://github.com/eveywning/southeast-asia-market-analysis.git
 
-1. Clone the repository.
-2. Install the required Python packages.
-3. Open the notebooks in Jupyter Notebook or VS Code.
-4. Execute the notebooks in numerical order.
+cd southeast-asia-market-analysis
+```
 
-## 9. Limitations
+Create and activate a virtual environment:
 
-This project is primarily exploratory and descriptive.
+```bash
+python -m venv .venv
 
-Correlation and regression results should not be interpreted as evidence of causal relationships. Differences in indicator availability and data quality may also affect cross-country comparisons.
+# Linux / macOS
+source .venv/bin/activate
 
-## 10. Conclusion
+# Windows PowerShell
+# .venv\Scripts\Activate.ps1
+```
 
-This project demonstrates the use of Python-based data analysis techniques to investigate economic performance and digital market development across Southeast Asia.
+Install dependencies:
 
-It combines data processing, statistical analysis, visualization, and economic interpretation to produce structured and reproducible research outputs.
+```bash
+pip install -r requirements.txt
+```
+
+Launch JupyterLab:
+
+```bash
+jupyter lab
+```
+
+Open the notebooks in the `notebooks/` directory. Run them with the project root as the working directory.
+
+## 9. Project Report
+
+The full written report is available here:
+
+- [Download the PDF Report](report/Southeast_Asia_Economic_Market_Analysis_Report.pdf)
+- [Download the Word Report](report/Southeast_Asia_Economic_Market_Analysis_Report.docx)
+
+## 10. Limitations
+
+- The analysis focuses on six selected Southeast Asian economies rather than all ASEAN members.
+- The study period is limited to 2015–2024.
+- Results depend on the availability and definitions of World Bank indicators.
+- The analysis is primarily descriptive and exploratory; observed correlations do not establish causation.
+- Estimated internet users are derived from population and internet penetration rates rather than directly measured user counts.
+
+---
+
+**Tools:** Python · Pandas · NumPy · Matplotlib · Requests · Jupyter Notebook · Git · GitHub
+
+**Data Source:** World Bank World Development Indicators (WDI)
